@@ -1,6 +1,5 @@
 #include <cctype>
 #include <iostream>
-#include <cstddef>
 #include <cstdint>
 #include <string>
 
@@ -41,5 +40,5 @@ std::string DecryptPhrase (std::string text, uint_fast8_t key) {
 
 
 int main () {
-    
+    std::cout << EncryptPhrase(TO_ENCRYPT, ENCRYPTION_KEY);
 }
