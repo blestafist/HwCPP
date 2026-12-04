@@ -14,7 +14,8 @@ static constexpr uint_fast8_t ALPHA_NUM = 26;
 
 
 std::string EncryptString (std::string text, const std::string& key, size_t& ctr) {
-    uint_fast16_t keyIdx = 0;
+    if (key.empty()) { return text; }
+    size_t keyIdx = 0;
     
     for (size_t i = 0; i < text.size(); ++i) {
         unsigned char c = static_cast<unsigned char>(text[i]);
@@ -43,6 +44,7 @@ int main () {
     std::string output = EncryptString(input, ENCRYPITON_KEY, ctr);
 
     std::cout << ctr << "\n\n" << output << "\n";
+    outputFile << ctr << "\n\n" << output << "\n";
     
     return 0;
 }
