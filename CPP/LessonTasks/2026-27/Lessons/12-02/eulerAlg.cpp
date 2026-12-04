@@ -14,6 +14,7 @@ int Euler (int n) {
     return ctr;
 }
 
+
 int main () {
     std::cout << Euler(25);
 }
