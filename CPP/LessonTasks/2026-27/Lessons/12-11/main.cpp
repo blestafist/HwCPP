@@ -1,5 +1,4 @@
 #include <iostream>
-#include <cstddef>
 #include <string>
 #include <cmath>
 
@@ -94,6 +93,25 @@ double DistancePoints (Point p1, Point p2) {
     int distanceCoreY = ABS(p2.y - p1.y);
 
     return FindHypotenuse(distanceCoreX, distanceCoreY);
+}
+
+std::string WhichQuadr (Point p) {
+    if (p.x > 0 && p.y > 0) { return "I ćwiartka"; }
+    else if (p.x < 0 && p.y > 0) { return "II ćwiartka"; }
+    else if (p.x < 0 && p.y < 0) { return "III ćwiartka"; }
+    else if (p.x > 0 && p.y < 0) { return "IV ćwiartka"; }
+    else if (p.x == 0 && p.y != 0) { return "Leży na X"; }
+    else if (p.x != 0 && p.y == 0) { return "Leży na Y"; }
+    else { return "Znajduje się na (0,0)"; } 
+}
+
+Point Centre (Point a, Point b) {
+    Point result;
+    
+    result.x = ABS(b.x - a.x);
+    result.y = ABS(b.y - a.y);
+
+    return result;
 }
 
 int main () {
